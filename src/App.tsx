@@ -1,18 +1,57 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 
-type ResourceCategory = 'Docker' | 'Kubernetes' | 'AWS';
+type ResourceCategory = 'Docker' | 'Kubernetes' | 'AWS' | 'Messaging' | 'Observability' | 'Security' | 'DevOps';
 
 type ResourceType =
   | 'Docker Container'
   | 'Docker Network'
+  | 'Docker Volume'
+  | 'Docker Compose Service'
   | 'Kubernetes Pod'
+  | 'Kubernetes Deployment'
+  | 'Kubernetes StatefulSet'
+  | 'Kubernetes DaemonSet'
   | 'Kubernetes Service'
   | 'Kubernetes Ingress'
+  | 'Kubernetes ConfigMap'
+  | 'Kubernetes Secret'
+  | 'Kubernetes Namespace'
   | 'AWS EC2'
+  | 'AWS ECS'
+  | 'AWS EKS'
+  | 'AWS Fargate'
+  | 'AWS Lambda'
   | 'AWS S3'
   | 'AWS RDS'
-  | 'AWS Lambda'
-  | 'AWS VPC';
+  | 'AWS DynamoDB'
+  | 'AWS ElastiCache'
+  | 'AWS EFS'
+  | 'AWS VPC'
+  | 'AWS ALB'
+  | 'AWS API Gateway'
+  | 'AWS Route 53'
+  | 'AWS SNS'
+  | 'AWS SQS'
+  | 'AWS EventBridge'
+  | 'AWS Kinesis'
+  | 'AWS CloudWatch'
+  | 'AWS X-Ray'
+  | 'AWS IAM Role'
+  | 'AWS Secrets Manager'
+  | 'AWS WAF'
+  | 'AWS Cognito'
+  | 'AWS CloudFront'
+  | 'Kafka Cluster'
+  | 'RabbitMQ'
+  | 'Message Queue'
+  | 'Prometheus'
+  | 'Grafana'
+  | 'ELK Stack'
+  | 'OpenTelemetry'
+  | 'Vault'
+  | 'CI/CD Pipeline'
+  | 'Git Repository'
+  | 'Container Registry';
 
 interface PaletteItem {
   id: string;
@@ -37,14 +76,53 @@ interface NodeItem {
 const palette: PaletteItem[] = [
   { id: 'docker-container', label: 'Container', category: 'Docker', type: 'Docker Container', color: '#0db7ed', icon: '🐳' },
   { id: 'docker-network', label: 'Network', category: 'Docker', type: 'Docker Network', color: '#39c0ff', icon: '🧶' },
+  { id: 'docker-volume', label: 'Volume', category: 'Docker', type: 'Docker Volume', color: '#2c7a7b', icon: '📦' },
+  { id: 'docker-compose', label: 'Compose Service', category: 'Docker', type: 'Docker Compose Service', color: '#38b2ac', icon: '🧩' },
   { id: 'k8s-pod', label: 'Pod', category: 'Kubernetes', type: 'Kubernetes Pod', color: '#326de9', icon: '☸️' },
+  { id: 'k8s-deployment', label: 'Deployment', category: 'Kubernetes', type: 'Kubernetes Deployment', color: '#2563eb', icon: '🚀' },
+  { id: 'k8s-statefulset', label: 'StatefulSet', category: 'Kubernetes', type: 'Kubernetes StatefulSet', color: '#4f46e5', icon: '🧱' },
+  { id: 'k8s-daemonset', label: 'DaemonSet', category: 'Kubernetes', type: 'Kubernetes DaemonSet', color: '#4338ca', icon: '⚙️' },
   { id: 'k8s-service', label: 'Service', category: 'Kubernetes', type: 'Kubernetes Service', color: '#4a76c0', icon: '🔗' },
   { id: 'k8s-ingress', label: 'Ingress', category: 'Kubernetes', type: 'Kubernetes Ingress', color: '#6d8bea', icon: '🌐' },
+  { id: 'k8s-configmap', label: 'ConfigMap', category: 'Kubernetes', type: 'Kubernetes ConfigMap', color: '#0f766e', icon: '🗂️' },
+  { id: 'k8s-secret', label: 'Secret', category: 'Kubernetes', type: 'Kubernetes Secret', color: '#0f172a', icon: '🔒' },
+  { id: 'k8s-namespace', label: 'Namespace', category: 'Kubernetes', type: 'Kubernetes Namespace', color: '#334155', icon: '📁' },
   { id: 'aws-ec2', label: 'EC2', category: 'AWS', type: 'AWS EC2', color: '#ff9900', icon: '🖥️' },
+  { id: 'aws-ecs', label: 'ECS', category: 'AWS', type: 'AWS ECS', color: '#f7931e', icon: '📦' },
+  { id: 'aws-eks', label: 'EKS', category: 'AWS', type: 'AWS EKS', color: '#2d6cdf', icon: '☸️' },
+  { id: 'aws-fargate', label: 'Fargate', category: 'AWS', type: 'AWS Fargate', color: '#ffb347', icon: '🔥' },
+  { id: 'aws-lambda', label: 'Lambda', category: 'AWS', type: 'AWS Lambda', color: '#ffcb00', icon: '⚡' },
   { id: 'aws-s3', label: 'S3', category: 'AWS', type: 'AWS S3', color: '#f5a623', icon: '🧺' },
   { id: 'aws-rds', label: 'RDS', category: 'AWS', type: 'AWS RDS', color: '#ff6a00', icon: '🗄️' },
-  { id: 'aws-lambda', label: 'Lambda', category: 'AWS', type: 'AWS Lambda', color: '#ffcb00', icon: '⚡' },
+  { id: 'aws-dynamodb', label: 'DynamoDB', category: 'AWS', type: 'AWS DynamoDB', color: '#ff8f00', icon: '🧠' },
+  { id: 'aws-elasticache', label: 'ElastiCache', category: 'AWS', type: 'AWS ElastiCache', color: '#d97706', icon: '⚡' },
+  { id: 'aws-efs', label: 'EFS', category: 'AWS', type: 'AWS EFS', color: '#fb923c', icon: '🗃️' },
   { id: 'aws-vpc', label: 'VPC', category: 'AWS', type: 'AWS VPC', color: '#ffb000', icon: '🛣️' },
+  { id: 'aws-alb', label: 'ALB', category: 'AWS', type: 'AWS ALB', color: '#f97316', icon: '🧷' },
+  { id: 'aws-api-gateway', label: 'API Gateway', category: 'AWS', type: 'AWS API Gateway', color: '#fb7185', icon: '🛣️' },
+  { id: 'aws-route53', label: 'Route 53', category: 'AWS', type: 'AWS Route 53', color: '#f97316', icon: '🌐' },
+  { id: 'aws-sns', label: 'SNS', category: 'AWS', type: 'AWS SNS', color: '#f97316', icon: '📢' },
+  { id: 'aws-sqs', label: 'SQS', category: 'AWS', type: 'AWS SQS', color: '#ea580c', icon: '📥' },
+  { id: 'aws-eventbridge', label: 'EventBridge', category: 'AWS', type: 'AWS EventBridge', color: '#fb923c', icon: '🌉' },
+  { id: 'aws-kinesis', label: 'Kinesis', category: 'AWS', type: 'AWS Kinesis', color: '#f59e0b', icon: '📡' },
+  { id: 'aws-cloudwatch', label: 'CloudWatch', category: 'AWS', type: 'AWS CloudWatch', color: '#0ea5e9', icon: '⌚' },
+  { id: 'aws-xray', label: 'X-Ray', category: 'AWS', type: 'AWS X-Ray', color: '#0d9488', icon: '🔍' },
+  { id: 'aws-iam', label: 'IAM Role', category: 'AWS', type: 'AWS IAM Role', color: '#f59e0b', icon: '🛡️' },
+  { id: 'aws-secrets', label: 'Secrets Manager', category: 'AWS', type: 'AWS Secrets Manager', color: '#fbbf24', icon: '🔑' },
+  { id: 'aws-waf', label: 'WAF', category: 'AWS', type: 'AWS WAF', color: '#0f766e', icon: '🛡️' },
+  { id: 'aws-cognito', label: 'Cognito', category: 'AWS', type: 'AWS Cognito', color: '#f97316', icon: '👥' },
+  { id: 'aws-cloudfront', label: 'CloudFront', category: 'AWS', type: 'AWS CloudFront', color: '#f59e0b', icon: '📦' },
+  { id: 'kafka-cluster', label: 'Kafka Cluster', category: 'Messaging', type: 'Kafka Cluster', color: '#7c3aed', icon: '🎛️' },
+  { id: 'rabbitmq', label: 'RabbitMQ', category: 'Messaging', type: 'RabbitMQ', color: '#e76f51', icon: '🐇' },
+  { id: 'message-queue', label: 'Message Queue', category: 'Messaging', type: 'Message Queue', color: '#f97316', icon: '📬' },
+  { id: 'prometheus', label: 'Prometheus', category: 'Observability', type: 'Prometheus', color: '#f97316', icon: '📊' },
+  { id: 'grafana', label: 'Grafana', category: 'Observability', type: 'Grafana', color: '#fb7185', icon: '📈' },
+  { id: 'elk-stack', label: 'ELK Stack', category: 'Observability', type: 'ELK Stack', color: '#0ea5e9', icon: '🧠' },
+  { id: 'opentelemetry', label: 'OpenTelemetry', category: 'Observability', type: 'OpenTelemetry', color: '#22c55e', icon: '🚥' },
+  { id: 'vault', label: 'Vault', category: 'Security', type: 'Vault', color: '#0f172a', icon: '🔐' },
+  { id: 'cicd-pipeline', label: 'CI/CD Pipeline', category: 'DevOps', type: 'CI/CD Pipeline', color: '#047857', icon: '🔁' },
+  { id: 'git-repo', label: 'Git Repository', category: 'DevOps', type: 'Git Repository', color: '#0f172a', icon: '🗃️' },
+  { id: 'container-registry', label: 'Container Registry', category: 'DevOps', type: 'Container Registry', color: '#2563eb', icon: '📦' },
 ];
 
 function App() {
@@ -135,7 +213,7 @@ function App() {
   };
 
   const categoryGroups = useMemo(
-    () => ['Docker', 'Kubernetes', 'AWS'] as ResourceCategory[],
+    () => ['Docker', 'Kubernetes', 'AWS', 'Messaging', 'Observability', 'Security', 'DevOps'] as ResourceCategory[],
     []
   );
 
