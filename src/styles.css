@@ -1,0 +1,259 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: #f3f6fb;
+  color: #111827;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.12), transparent 35%),
+    radial-gradient(circle at bottom right, rgba(249, 115, 22, 0.1), transparent 30%),
+    #eef2ff;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 320px 1fr 280px;
+  gap: 16px;
+  min-height: 100vh;
+  padding: 16px;
+}
+
+.side-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+}
+
+.palette h2,
+.details-panel h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+}
+
+.palette p {
+  margin: 0 0 18px;
+  color: #475569;
+  line-height: 1.5;
+}
+
+.palette-section {
+  margin-bottom: 24px;
+}
+
+.palette-section h3 {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  color: #334155;
+}
+
+.palette-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.palette-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: #ffffff;
+  cursor: grab;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.palette-card:active {
+  cursor: grabbing;
+}
+
+.palette-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+}
+
+.palette-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  color: white;
+}
+
+.palette-type {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+.canvas-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.canvas-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.canvas-header h1 {
+  margin: 0;
+  font-size: 1.55rem;
+}
+
+.canvas-header p {
+  margin: 6px 0 0;
+  color: #475569;
+}
+
+.canvas-counter {
+  background: #eff6ff;
+  color: #1d4ed8;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.canvas-board {
+  position: relative;
+  flex: 1;
+  min-height: 720px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(241,245,249,0.92));
+  border: 1px dashed rgba(148, 163, 184, 0.35);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+}
+
+.canvas-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 32px;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+.canvas-node {
+  position: absolute;
+  width: 140px;
+  min-height: 88px;
+  padding: 12px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+  border: 2px solid transparent;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  cursor: grab;
+  user-select: none;
+}
+
+.canvas-node.selected {
+  border-color: #2563eb;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.16);
+}
+
+.canvas-node:active {
+  cursor: grabbing;
+}
+
+.node-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: white;
+  font-size: 1.2rem;
+}
+
+.node-label {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.node-type {
+  margin-top: 4px;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.details-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.details-card,
+.details-placeholder {
+  padding: 18px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.details-placeholder {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.details-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.details-row:last-child {
+  margin-bottom: 0;
+}
+
+.details-key {
+  font-weight: 600;
+  color: #334155;
+}
+
+@media (max-width: 1360px) {
+  .app-shell {
+    grid-template-columns: 280px 1fr;
+  }
+
+  .details-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 980px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel,
+  .canvas-section {
+    width: 100%;
+  }
+}
